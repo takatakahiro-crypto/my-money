@@ -323,3 +323,18 @@ input[type="month"] { -webkit-min-logical-width: 0; }
   .panel h2 { font-size: 16px; }
   .category-menu button, .archive-menu button { font-size: 14px; }
 }
+/* Mobile Zoom Fix */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px !important;
+}
+
+button {
+  touch-action: manipulation;
+}
