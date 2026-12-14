@@ -1,1 +1,175 @@
-<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#176d59"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://wgzxexhsfgurhkegdbym.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css"><title>My Money</title></head><body><main><header><div><small>ХАМТЫН САНХҮҮ</small><h1>My Money</h1></div><span class="logo">¥</span></header><p id="status" role="status" class="status">Бэлэн</p><section class="panel" id="login"><h2>Нэвтрэх</h2><form id="loginForm"><label>Имэйл<input id="email" type="email" autocomplete="username" required></label><label>Нууц үг<input id="password" type="password" autocomplete="current-password" required></label><label class="check"><input id="remember" type="checkbox"> Энэ төхөөрөмж дээр нэвтрэлтийг хадгалах</label><button class="primary full" type="submit">Нэвтрэх</button></form><p class="hint">Зөвхөн урьдчилан зөвшөөрсөн хоёр хэрэглэгч нэвтэрнэ. Интернэт шаардлагатай.</p></section><div id="budget" hidden><div class="actions"><button id="refresh">↻ Шинэчлэх</button><button id="logout">Гарах</button></div><nav><button id="prev" aria-label="Өмнөх сар">‹</button><input type="month" id="month" aria-label="Сар сонгох"><button id="next" aria-label="Дараагийн сар">›</button></nav><section class="hero"><small>Сарын үлдэгдэл</small><div id="balance" class="balance">¥0</div><div class="totals"><div><small>Орлого</small><strong id="income">¥0</strong></div><div><small>Зарлага</small><strong id="expense">¥0</strong></div></div></section><section class="panel"><h2>↙ Орлого / 収入</h2><div id="incomeRows"></div><button class="add" data-add="income">＋ Орлого нэмэх</button></section><section class="panel"><h2>↗ Зарлага / 支出</h2><div id="expenseRows"></div><button class="add" data-add="expense">＋ Зарлага нэмэх</button></section><section class="panel"><h2>Жилийн тайлан</h2><div id="annual"></div></section><section class="panel"><h2>Нөөц ба тохиргоо</h2><div class="actions"><button id="backup">JSON нөөцлөх</button><button id="csv">CSV тайлан</button><button id="theme">Гэрэл / бараан</button></div><p class="hint">Мэдээлэл Supabase-д хадгалагдана. Нөөц файлаа GitHub-д бүү байршуул. Хоёр утсанд шинэчлэлт 10 секунд тутам шалгагдана. Интернэтгүй үед засвар хадгалагдахгүй.</p></section></div></main><dialog id="editDialog"><form id="categoryForm"><h2>Ангилал</h2><label>Нэр<input id="categoryName" maxlength="80" required></label><div class="actions"><button type="button" id="cancel">Болих</button><button type="submit" class="primary">Хадгалах</button></div></form></dialog><script src="./app.js" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="mn">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <meta content="#176d59" name="theme-color"/>
+  <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://wgzxexhsfgurhkegdbym.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+  <link href="./manifest.webmanifest" rel="manifest"/>
+  <link href="./icon-192.png" rel="apple-touch-icon"/>
+  <link href="./style.css" rel="stylesheet"/>
+  <title>
+   My Money
+  </title>
+ </head>
+ <body>
+  <main>
+   <header>
+    <div>
+     <small>
+      ХАМТЫН САНХҮҮ / 家計管理
+     </small>
+     <h1>
+      My Money
+     </h1>
+    </div>
+    <span class="logo">
+     ¥
+    </span>
+   </header>
+   <p class="status" id="status" role="status">
+    Бэлэн / 準備完了
+   </p>
+   <section class="panel" id="login">
+    <h2>
+     Нэвтрэх / ログイン
+    </h2>
+    <form id="loginForm">
+     <label>
+      Имэйл / メールアドレス
+      <input autocomplete="username" id="email" required="" type="email"/>
+     </label>
+     <label>
+      Нууц үг / パスワード
+      <input autocomplete="current-password" id="password" required="" type="password"/>
+     </label>
+     <label class="check">
+      <input id="remember" type="checkbox"/>
+      Нэвтрэлтийг хадгалах / ログイン状態を保持
+     </label>
+     <button class="primary full" type="submit">
+      Нэвтрэх / ログイン
+     </button>
+    </form>
+    <p class="hint">
+     Зөвшөөрсөн хэрэглэгчид нэвтэрнэ. Интернэт шаардлагатай. / 許可されたユーザーのみ利用できます。インターネット接続が必要です。
+    </p>
+   </section>
+   <div hidden="" id="budget">
+    <div class="actions">
+     <button id="refresh">
+      ↻ Шинэчлэх / 更新
+     </button>
+     <button id="logout">
+      Гарах / ログアウト
+     </button>
+    </div>
+    <nav>
+     <button aria-label="Өмнөх сар / 前月" id="prev">
+      ‹
+     </button>
+     <input aria-label="Сар сонгох / 月を選択" id="month" type="month"/>
+     <button aria-label="Дараагийн сар / 翌月" id="next">
+      ›
+     </button>
+    </nav>
+    <section class="hero">
+     <small>
+      Сарын үлдэгдэл / 今月の残高
+     </small>
+     <div class="balance" id="balance">
+      ¥0
+     </div>
+     <div class="totals">
+      <div>
+       <small>
+        Орлого / 収入
+       </small>
+       <strong id="income">
+        ¥0
+       </strong>
+      </div>
+      <div>
+       <small>
+        Зарлага / 支出
+       </small>
+       <strong id="expense">
+        ¥0
+       </strong>
+      </div>
+     </div>
+    </section>
+    <section class="panel">
+     <h2>
+      ↙ Орлого / 収入
+     </h2>
+     <div id="incomeRows">
+     </div>
+     <button class="add" data-add="income">
+      ＋ Орлого нэмэх / 収入追加
+     </button>
+    </section>
+    <section class="panel">
+     <h2>
+      ↗ Зарлага / 支出
+     </h2>
+     <div id="expenseRows">
+     </div>
+     <button class="add" data-add="expense">
+      ＋ Зарлага нэмэх / 支出追加
+     </button>
+    </section>
+    <section class="panel">
+     <h2>
+      Жилийн тайлан / 年間収支
+     </h2>
+     <div id="annual">
+     </div>
+    </section>
+    <section class="panel">
+     <h2>
+      Нөөц ба тохиргоо / バックアップ・設定
+     </h2>
+     <div class="actions">
+      <button id="backup">
+       JSON нөөцлөх / バックアップ
+      </button>
+      <button id="csv">
+       CSV тайлан / CSV出力
+      </button>
+      <button id="theme">
+       Гэрэл, бараан / 表示切替
+      </button>
+      <button id="archiveList">
+       Архив / アーカイブ
+      </button>
+     </div>
+     <p class="hint">
+      Мэдээлэл Supabase-д хадгалагдана. Интернэт шаардлагатай. Нөөц файлаа GitHub-д бүү байршуул. / データはSupabaseに保存されます。オンライン接続が必要です。バックアップをGitHubに公開しないでください。
+     </p>
+    </section>
+   </div>
+  </main>
+  <dialog id="editDialog">
+   <form id="categoryForm">
+    <h2>
+     Ангилал / 項目
+    </h2>
+    <label>
+     Нэр / 項目名
+     <input id="categoryName" maxlength="80" required=""/>
+    </label>
+    <div class="actions">
+     <button id="cancel" type="button">
+      Цуцлах / キャンセル
+     </button>
+     <button class="primary" type="submit">
+      Хадгалах / 保存
+     </button>
+    </div>
+   </form>
+  </dialog>
+  <script defer="" src="./app.js">
+  </script>
+ </body>
+</html>
